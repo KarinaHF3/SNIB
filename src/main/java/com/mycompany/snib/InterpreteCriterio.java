@@ -2,6 +2,9 @@ package com.mycompany.snib;
 
 public class InterpreteCriterio {
     public static CondicionFila interpretar(String criterio, Encabezado encabezado) {
+        if (criterio.trim().isEmpty() || criterio.trim().equals("*")) {
+            return campos -> true; // Siempre cumple
+        }
         String[] partes = criterio.trim().split("\\s+", 3);
         if (partes.length != 3) {
             throw new IllegalArgumentException("Criterio inválido: " + criterio);
