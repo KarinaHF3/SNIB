@@ -1,4 +1,7 @@
-
+/*
+HILOS
+Funciones auxiliares para el manejo de hilos
+*/
 package snib;
 
 import java.io.*;
@@ -15,18 +18,18 @@ public interface IArchivo {
     
     
     default boolean verificarExistencia(File objetoFile){
+        String nombreArchivo = objetoFile.getName();
         boolean existeArchivo = true;
         if(!objetoFile.exists()){
-            System.out.println("ATENCIÓN: El archivo de origen no existe.");
+            System.out.println("ATENCIÓN: El archivo de origen no existe.: " + nombreArchivo);
             existeArchivo = false;
         }
         return existeArchivo;
     }
     
-    default Path crearCarpeta(Path ruta, String nombreCarpeta){
-        Path dirTemp = ruta.resolveSibling(nombreCarpeta); // Path en el mismo directorio padre que ruta
+    default Path crearCarpeta(Path ruta){
         try{
-            return Files.createDirectories(dirTemp);
+            return Files.createDirectories(ruta);
         }catch(IOException e){
             System.err.println("Error. No se pudo crear la carpeta temporal: "+e.getMessage());
             return null;
