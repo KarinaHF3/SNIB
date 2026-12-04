@@ -1,4 +1,7 @@
-
+/*
+HILOS
+Divide el archivo en la cantidad de numero de archivos seleccionada
+*/
 package snib;
 
 import java.io.*;
