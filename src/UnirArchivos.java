@@ -1,59 +1,84 @@
+/*
+UNIR ARCHIVOS
+Consolida los archivos generados durante el procesamiento concurrente.
+Añade el contenido de cada fragmento al archivo de destino y permite
+incorporar el encabezado de las columnas seleccionadas.
+*/
 
-package snib;
-
-
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.Arrays;
-
+import java.nio.file.Files;
+import java.nio.file.StandardOpenOption;
+import java.nio.charset.StandardCharsets;
 
 public class UnirArchivos implements IArchivo {
-    
-    private File objetoFile_archivoOrigen = null;
-    private File objetoFile_archivoDestino = null;
-    private FileReader archivoOrigen = null;
-    private FileWriter archivoDestino = null;
-    private int bloqueBytes =0; 
-        
-   
-    public void copiar(Path origen, Path destino,int columnas[],Encabezado encabezado,boolean encabezadoAct){  
-        
-	objetoFile_archivoOrigen = origen.toFile();
-	
-	if(!verificarExistencia(objetoFile_archivoOrigen)){ 
-	    System.out.printf(" El archivo de origen no Existe \n");
-	    return;
-	}        
-     
-	objetoFile_archivoDestino = destino.toFile();
-	
-	try {
-            archivoOrigen = new FileReader(objetoFile_archivoOrigen);
-            archivoDestino = new FileWriter(objetoFile_archivoDestino,true); // con true para que empiece a escribir desde el final
-            
-            if(encabezadoAct){
-                String[] titulos = encabezado.getEncabezados(); 
-                int n = columnas.length;
-                for(int i = 0; i < n-1; i++){
-                    archivoDestino.write(titulos[columnas[i]]+",");
-                }
-                archivoDestino.write(titulos[columnas[n-1]]+"\n"); 
-            }
-            
-            /* Lee el contenido del archivoOrigen  y lo escribe en archivoDestino */
-            while ((bloqueBytes = archivoOrigen.read()) != -1) {
-                archivoDestino.write(bloqueBytes);
-            }
-            
-            archivoOrigen.close();
-            archivoDestino.close();              
-            
-        } catch (IOException e) {
-            System.err.println(e);
-        } 
-    }
 
+    /*
+    Copia el contenido del archivo de origen al final del archivo
+    de destino. El encabezado se incorpora cuando encabezadoAct
+    tiene el valor true.
+    */
+    public void copiar(Path origen, Path destino, int[] columnas,
+                       Encabezado encabezado, boolean encabezadoAct)
+            throws IOException {
+
+        // Verifica la existencia del archivo de origen.
+        if (!Files.isRegularFile(origen)) {
+            throw new IOException(
+                "No existe el archivo de origen: " + origen
+            );
+        }
+
+        // Apertura de los archivos en modo lectura y escritura acumulativa.
+        try (
+            BufferedReader archivoOrigen = Files.newBufferedReader(
+                origen, StandardCharsets.UTF_8
+            );
+
+            BufferedWriter archivoDestino = Files.newBufferedWriter(
+                destino,
+                StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE,
+                StandardOpenOption.APPEND
+            )
+        ) {
+
+            // Escribe los encabezados de las columnas seleccionadas.
+            if (encabezadoAct) {
+
+                String[] titulos = encabezado.getEncabezados();
+                int n = columnas.length;
+
+                for (int i = 0; i < n; i++) {
+
+                    String titulo = titulos[columnas[i]];
+
+                    // Escapa los caracteres especiales del formato CSV.
+                    if (titulo.contains(",") || titulo.contains("\"")
+                            || titulo.contains("\n") || titulo.contains("\r")) {
+
+                        titulo = "\"" + titulo.replace("\"", "\"\"") + "\"";
+                    }
+
+                    archivoDestino.write(titulo);
+
+                    if (i < n - 1) {
+                        archivoDestino.write(SEPARADOR_COLUMNA_DEFAULT);
+                    }
+                }
+
+                archivoDestino.newLine();
+            }
+
+            // Copia el contenido del archivo mediante bloques de caracteres.
+            char[] buffer = new char[8192];
+            int caracteresLeidos;
+
+            while ((caracteresLeidos = archivoOrigen.read(buffer)) != -1) {
+                archivoDestino.write(buffer, 0, caracteresLeidos);
+            }
+        }
+    }
 }

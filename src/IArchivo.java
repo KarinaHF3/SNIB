@@ -1,66 +1,51 @@
 /*
-HILOS
-Funciones auxiliares para el manejo de hilos
+IARCHIVO
+Funciones auxiliares para la administración de archivos
+y directorios durante el procesamiento de archivos CSV.
 */
-package snib;
 
-import java.io.*;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public interface IArchivo {
+
     String SEPARADOR_COLUMNA_DEFAULT = ",";
-    
-    
-    default boolean verificarExistencia(File objetoFile){
-        String nombreArchivo = objetoFile.getName();
-        boolean existeArchivo = true;
-        if(!objetoFile.exists()){
-            System.out.println("ATENCIÓN: El archivo de origen no existe.: " + nombreArchivo);
-            existeArchivo = false;
-        }
-        return existeArchivo;
+
+    // Verifica la existencia de un archivo o directorio.
+    default boolean verificarExistencia(Path ruta) {
+        return Files.exists(ruta);
     }
-    
-    default Path crearCarpeta(Path ruta){
-        try{
-            return Files.createDirectories(ruta);
-        }catch(IOException e){
-            System.err.println("Error. No se pudo crear la carpeta temporal: "+e.getMessage());
-            return null;
-        }
+
+    // Crea un directorio y los directorios superiores necesarios.
+    default Path crearCarpeta(Path ruta) throws IOException {
+        return Files.createDirectories(ruta);
     }
-    
-    default void borrarCarpeta(Path carpeta) throws IOException{
-        if (!Files.exists(carpeta)) { // Si no existe regresamos
+
+    /*
+    Elimina un directorio y su contenido de forma recursiva.
+    Los archivos y subdirectorios se eliminan antes que
+    sus directorios superiores.
+    */
+    default void borrarCarpeta(Path carpeta) throws IOException {
+
+        if (!Files.exists(carpeta)) {
             return;
         }
 
-        List<Path> rutas = Collections.emptyList();
-        Stream<Path> walk = null;
+        List<Path> rutas;
 
-        try {
-            walk = Files.walk(carpeta); // Recorre las carpetas y su contenido
-            rutas = walk.sorted(Comparator.reverseOrder()).collect(Collectors.toList());// Lee los elementos de walk y los guarda en una lista ordenada
-        } catch (IOException e) {
-            System.err.println(e);
-        } finally {
-            if (walk != null) {
-                walk.close();
-            }
+        // Obtiene las rutas en orden inverso para eliminar primero el contenido.
+        try (Stream<Path> walk = Files.walk(carpeta)) {
+            rutas = walk.sorted(Comparator.reverseOrder()).toList();
         }
 
+        // Elimina los archivos y directorios.
         for (Path p : rutas) {
-            try {
-                Files.delete(p);
-            } catch (IOException e) {
-                System.err.println(e);
-            }
+            Files.delete(p);
         }
     }
 }
