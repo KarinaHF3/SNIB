@@ -1,4 +1,4 @@
-package com.mycompany.snib;
+package snib;
 
 public class CondicionSimple implements CondicionFila {
     private final int posicionColumna;
@@ -14,12 +14,14 @@ public class CondicionSimple implements CondicionFila {
     @Override
     public boolean cumple(String[] campos) {
         String valorEncontrado = campos[posicionColumna].trim();
+
+        // Las comparaciones de igualdad son textuales y las de orden son numéricas.
         switch (operador) {
             case "=":
                 return valorEncontrado.equals(valorConElQueComparar);
             case "!=":
                 return !valorEncontrado.equals(valorConElQueComparar);
-             case "<":
+            case "<":
                 return Double.parseDouble(valorEncontrado) < Double.parseDouble(valorConElQueComparar);
             case ">":
                 return Double.parseDouble(valorEncontrado) > Double.parseDouble(valorConElQueComparar);

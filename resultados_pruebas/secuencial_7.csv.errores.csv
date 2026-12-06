@@ -1,0 +1,7 @@
+registro,error
+"1,Ateles geoffroyi,Oaxaca,Juchitán,2005,16.43","For input string: ""Ateles geoffroyi"""
+"2,Panthera onca,""Chiapas, México"",Ocosingo,1998,16.90","For input string: ""Panthera onca"""
+"3,Ara macao,Campeche,,2012,18.65","For input string: ""Ara macao"""
+"4,""Quercus """"roble"""" rugosa"",Michoacán,Peña Colorada,1987,19.70","For input string: ""Quercus ""roble"" rugosa"""
+"5,Tapirus bairdii,Quintana Roo","Número incorrecto de campos"
+"6,Crocodylus moreletii,Tabasco,Centla,2020,18.38","For input string: ""Crocodylus moreletii"""

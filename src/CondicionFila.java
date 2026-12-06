@@ -1,5 +1,6 @@
-package com.mycompany.snib;
+package snib;
 
 public interface CondicionFila {
-        boolean cumple(String[] campos);
+    // Determina si los campos de un registro cumplen con la condición de filtrado.
+    boolean cumple(String[] campos);
 }

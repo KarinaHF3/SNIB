@@ -4,18 +4,20 @@ Inicializa cada hilo y lo manda a filtrar un archivo
 */
 package snib;
 
-import java.nio.file.Path;
+import java.io.File;
+import java.io.IOException;
+import java.util.concurrent.Callable;
 
-public class Hilo implements Runnable{
-    private Path entrada;
-    private Path salida;
-    private Path log;
+public class Hilo implements Callable<Resultado>{
+    private File entrada;
+    private File salida;
+    private File log;
     private String criterio;
     private String columnasPedidas;
     private Encabezado encabezado;
         
     
-    public Hilo(Path entrada, Path salida, Path log, String criterio, String columnasPedidas, Encabezado encabezado){
+    public Hilo(File entrada, File salida, File log, String criterio, String columnasPedidas, Encabezado encabezado){
         this.entrada = entrada;
         this.salida= salida;  
         this.log = log;
@@ -26,10 +28,12 @@ public class Hilo implements Runnable{
     }
     
     @Override
-    public void run(){
+    public Resultado call() throws IOException{
         
         Filtro f = new Filtro();
-        f.filtrar(entrada, salida, log, criterio, columnasPedidas, encabezado);
+
+        // Procesa el fragmento sin encabezado y devuelve sus métricas.
+        return f.filtrar(entrada, salida, log, criterio, columnasPedidas, encabezado, false);
     }
     
 }

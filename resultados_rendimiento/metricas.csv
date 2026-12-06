@@ -1,0 +1,3 @@
+fecha_hora,archivo,modo,hilos,columnas,criterio,leidos,aceptados,rechazados,errores,tiempo_segundos,registros_por_segundo
+"2026-12-06T10:29:18.964637993","/home/karina/Documentos/SNIB/muestras_snib/snib_10000.csv","Secuencial",1,"1,2,3,4,5,6,7,8,9,10,11,12,13,14","*",10000,10000,0,0,0.167693362,59632.65260314835
+"2026-12-06T10:32:50.827867032","/home/karina/Documentos/SNIB/muestras_snib/snib_10000.csv","Concurrente",4,"1,2,3,4,5,6,7,8,9,10,11,12,13,14","*",10000,10000,0,0,0.343882962,29079.66112028545

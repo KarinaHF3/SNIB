@@ -1,0 +1,23 @@
+fecha_hora,archivo,modo,hilos,columnas,criterio,leidos,aceptados,rechazados,errores,tiempo_segundos,registros_por_segundo
+"2026-12-06T08:36:44.119652890","/home/karina/Documentos/SNIB/ejemplo.csv","Secuencial",1,"1,2,3","*",2,2,0,0,0.003454513,578.9528075303233
+"2026-12-06T08:50:09.754941949","/home/karina/Documentos/SNIB/ejemplo.csv","Concurrente",2,"1,2,3","*",2,2,0,0,0.007804541,256.2610664739925
+"2026-12-06T08:53:03.229332169","/home/karina/Documentos/SNIB/ejemplo.csv","Secuencial",1,"1,2,3","2 = Panthera onca",2,1,1,0,0.002953573,677.1459516998564
+"2026-12-06T08:54:59.176075182","/home/karina/Documentos/SNIB/ejemplo.csv","Concurrente",2,"1,2,3","2 = Panthera onca",2,1,1,0,0.008419876,237.53318932487844
+"2026-12-06T08:56:51.348219389","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Secuencial",1,"1,2,3,4,5,6","*",6,5,0,1,0.001077829,5566.745745382616
+"2026-12-06T08:58:55.681775520","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Concurrente",4,"1,2,3,4,5,6","*",6,5,0,1,0.013900802,431.6297721527146
+"2026-12-06T09:01:42.123032930","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Secuencial",1,"2,3","5 >= 2000",6,3,2,1,0.002359692,2542.7047258710036
+"2026-12-06T09:03:57.924188232","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Concurrente",4,"2,3","5 >= 2000",6,3,2,1,0.012899173,465.1460989010691
+"2026-12-06T09:06:25.747319686","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Secuencial",1,"2,3","5 >= 2012",6,2,3,1,0.001229332,4880.699436767285
+"2026-12-06T09:07:41.516301757","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Secuencial",1,"2,3","5 > 2012",6,1,4,1,7.43994E-4,8064.581165977145
+"2026-12-06T09:24:37.587464210","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Concurrente",4,"2,3","5 > 2025",6,0,5,1,0.011352106,528.5362909754366
+"2026-12-06T09:26:09.152352668","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Secuencial",1,"2,3","2 > 2000",6,0,0,6,0.00385264,1557.3736450849287
+"2026-12-06T09:29:16.034489856","/home/karina/Documentos/SNIB/pruebas/multilinea.csv","Secuencial",1,"1,2,3,4","*",6,5,0,1,0.002604261,2303.916542927149
+"2026-12-06T09:30:05.629218353","/home/karina/Documentos/SNIB/pruebas/multilinea.csv","Concurrente",4,"1,2,3,4","*",6,5,0,1,0.012113109,495.3311325771113
+"2026-12-06T09:31:47.433407527","/home/karina/Documentos/SNIB/pruebas/comillas_sin_cerrar.csv","Secuencial",1,"1,2,3,4","*",2,1,0,1,0.002287809,874.1988513901291
+"2026-12-06T09:34:21.346201236","/home/karina/Documentos/SNIB/pruebas/comillas_sin_cerrar.csv","Concurrente",4,"1,2,3,4","*",2,1,0,1,0.004832598,413.8560666540027
+"2026-12-06T09:45:07.532317228","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Secuencial",1,"1,2,3,4,5,6","*",6,5,0,1,0.034484975,173.98881686879577
+"2026-12-06T09:46:38.459203848","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Concurrente",4,"1,2,3,4,5,6","*",6,5,0,1,0.009629689,623.0730815917316
+"2026-12-06T09:47:51.818524537","/home/karina/Documentos/SNIB/pruebas/multilinea.csv","Secuencial",1,"1,2,3,4","*",6,5,0,1,0.001697884,3533.810319197307
+"2026-12-06T09:48:54.696898584","/home/karina/Documentos/SNIB/pruebas/multilinea.csv","Concurrente",4,"1,2,3,4","*",6,5,0,1,0.003471014,1728.6014980060581
+"2026-12-06T10:13:20.187072513","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Secuencial",1,"1,2,3,4,5,6","*",6,5,0,1,0.020023714,299.64471126585204
+"2026-12-06T10:14:49.338876044","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Concurrente",4,"1,2,3,4,5,6","*",6,5,0,1,0.009625154,623.3666495102312
