@@ -21,3 +21,5 @@ fecha_hora,archivo,modo,hilos,columnas,criterio,leidos,aceptados,rechazados,erro
 "2026-12-06T09:48:54.696898584","/home/karina/Documentos/SNIB/pruebas/multilinea.csv","Concurrente",4,"1,2,3,4","*",6,5,0,1,0.003471014,1728.6014980060581
 "2026-12-06T10:13:20.187072513","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Secuencial",1,"1,2,3,4,5,6","*",6,5,0,1,0.020023714,299.64471126585204
 "2026-12-06T10:14:49.338876044","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Concurrente",4,"1,2,3,4,5,6","*",6,5,0,1,0.009625154,623.3666495102312
+"2026-12-06T11:17:51.065282811","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Secuencial",1,"2,3","5 >= 2000",6,3,2,1,0.002439952,2459.064768487249
+"2026-12-06T11:21:51.509170110","/home/karina/Documentos/SNIB/pruebas/muestra.csv","Concurrente",6,"2,3","5 >= 2000",6,3,2,1,0.010370824,578.5461213110934
