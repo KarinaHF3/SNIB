@@ -19,6 +19,7 @@ public class Encabezado {
         for (int i = 0; i < numColumnas; i++) {
             String nombreDeLaColumna = encabezadoDeLaColumna[i];
             if (nombreDeLaColumna.startsWith("\uFEFF")) {
+                //es para eliminar el codigo con el se guardaba algunos archivos
                 nombreDeLaColumna = nombreDeLaColumna.substring(1);
             }
 
