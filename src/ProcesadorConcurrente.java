@@ -142,6 +142,7 @@ public class ProcesadorConcurrente implements IArchivo, Procesador{
             File archivoErrores;
 
             // Almacena las referencias a las tareas y sus resultados.
+                //Usamos future, ya lo habiamos llamado desde antes, en el import, y el future es la tarea futura
             List<Future<Resultado>> futuros = new ArrayList<>();
             List<Resultado> resultados = new ArrayList<>();
             
