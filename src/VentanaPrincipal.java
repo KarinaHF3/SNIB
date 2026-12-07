@@ -3,6 +3,8 @@ package snib;
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
+//son los encargados de mostrar la interfaz, aoca funciona como un main solo que solo funciona como una interfaz que llama a cada uno para que cada clase haga su chamba, se trabaja con todas 
+//las clases privadas para que estas sean solo de la interfaz
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
