@@ -25,6 +25,7 @@ public class Encabezado {
             encabezados[i] = nombreDeLaColumna;
 
             nombreDeLaColumna = nombreDeLaColumna.trim().toLowerCase();
+            //guarda la columba y elimina espacios y las mayusculas 
             if (mapEncabezado.containsKey(nombreDeLaColumna)) {
                 System.err.println("Advertencia: columna duplicada: " + nombreDeLaColumna);
             } else {
