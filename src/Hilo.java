@@ -7,6 +7,7 @@ package snib;
 import java.io.File;
 import java.io.IOException;
 import java.util.concurrent.Callable;
+//usamos el callable devuelve un valor del tipo genericoindicado, el colable no es como un hilo como tal sino como el trabajo o tarea que le avs a dar 
 
 public class Hilo implements Callable<Resultado>{
     private File entrada;
